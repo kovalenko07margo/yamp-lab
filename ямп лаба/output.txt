@@ -1,0 +1,204 @@
+     Лексический и синтаксический анализ (токены и ошибки в порядке обнаружения)
+Строка:Позиция | Тип токена | Лексема | Индекс в хэш - таблице
+--------------------------------------------------------------
+1:1 | KEYWORD | int | 88
+1:5 | IDENTIFIER | main | 46
+1:9 | DELIMITER | ( | 13
+1:10 | DELIMITER | ) | 14
+1:12 | DELIMITER | { | 96
+2:5 | KEYWORD | int | 88
+2:9 | IDENTIFIER | a | 70
+2:10 | DELIMITER | , | 17
+2:12 | IDENTIFIER | b | 71
+2:13 | DELIMITER | , | 17
+2:15 | IDENTIFIER | a | 70
+2:16 | DELIMITER | ; | 32
+3:5 | KEYWORD | char | 39
+3:10 | IDENTIFIER | s | 89
+3:11 | DELIMITER | ; | 32
+4:5 | IDENTIFIER | a | 70
+4:7 | OPERATOR | = | 34
+4:9 | INT_CONST | 5 | 26
+4:10 | DELIMITER | ; | 32
+5:5 | IDENTIFIER | s | 89
+5:7 | OPERATOR | = | 34
+5:9 | IDENTIFIER | a | 70
+5:10 | DELIMITER | ; | 32
+6:5 | IDENTIFIER | a | 70
+6:7 | OPERATOR | = | 34
+6:9 | CHAR_CONST | "xyz" | 12
+6:14 | DELIMITER | ; | 32
+7:5 | IDENTIFIER | b | 71
+7:7 | OPERATOR | = | 34
+7:9 | IDENTIFIER | s | 89
+7:11 | OPERATOR | + | 16
+7:13 | INT_CONST | 1 | 22
+7:14 | DELIMITER | ; | 32
+8:5 | IDENTIFIER | q | 86
+8:7 | OPERATOR | = | 34
+8:9 | INT_CONST | 3 | 24
+8:10 | DELIMITER | ; | 32
+9:5 | IDENTIFIER | a | 70
+9:7 | OPERATOR | = | 34
+9:9 | IDENTIFIER | z | 95
+9:10 | DELIMITER | ; | 32
+10:5 | KEYWORD | return | 65
+10:12 | IDENTIFIER | b | 71
+10:13 | DELIMITER | ; | 32
+11:1 | DELIMITER | } | 98
+
+Лексических ошибок: 0
+Синтаксических ошибок: 0
+
+     Хэш - таблица
+Тип лексемы | Лексема | Индекс в хеш-таблице
+--------------------------------------------------
+CHAR_CONST | "xyz" | 12
+DELIMITER | ( | 13
+DELIMITER | ) | 14
+OPERATOR | + | 16
+DELIMITER | , | 17
+INT_CONST | 1 | 22
+INT_CONST | 3 | 24
+INT_CONST | 5 | 26
+DELIMITER | ; | 32
+OPERATOR | = | 34
+KEYWORD | char | 39
+IDENTIFIER | main | 46
+KEYWORD | return | 65
+IDENTIFIER | a | 70
+IDENTIFIER | b | 71
+IDENTIFIER | q | 86
+KEYWORD | int | 88
+IDENTIFIER | s | 89
+IDENTIFIER | z | 95
+DELIMITER | { | 96
+DELIMITER | } | 98
+
+     Дерево разбора
+Function
+  Begin
+    Type
+      KEYWORD 'int'
+    FunctionName
+      Id
+        id_name 'main'
+    DELIMITER '('
+    DELIMITER ')'
+    DELIMITER '{'
+  Descriptions
+    Descr
+      Type
+        KEYWORD 'int'
+      VarList
+        Id
+          id_name 'a'
+        DELIMITER ','
+        VarList
+          Id
+            id_name 'b'
+          DELIMITER ','
+          VarList
+            Id
+              id_name 'a'
+      DELIMITER ';'
+    Descriptions
+      Descr
+        Type
+          KEYWORD 'char'
+        VarList
+          Id
+            id_name 's'
+        DELIMITER ';'
+  Operators
+    Op
+      Id
+        id_name 'a'
+      OPERATOR '='
+      NumExpr
+        SimpleNumExpr
+          Const
+            int_num '5'
+      DELIMITER ';'
+    Operators
+      Op
+        Id
+          id_name 's'
+        OPERATOR '='
+        NumExpr
+          SimpleNumExpr
+            Id
+              id_name 'a'
+        DELIMITER ';'
+      Operators
+        Op
+          Id
+            id_name 'a'
+          OPERATOR '='
+          StringExpr
+            SimpleStringExpr
+              char_const '"xyz"'
+          DELIMITER ';'
+        Operators
+          Op
+            Id
+              id_name 'b'
+            OPERATOR '='
+            NumExpr
+              SimpleNumExpr
+                Id
+                  id_name 's'
+              OPERATOR '+'
+              NumExpr
+                SimpleNumExpr
+                  Const
+                    int_num '1'
+            DELIMITER ';'
+          Operators
+            Op
+              Id
+                id_name 'q'
+              OPERATOR '='
+              NumExpr
+                SimpleNumExpr
+                  Const
+                    int_num '3'
+              DELIMITER ';'
+            Operators
+              Op
+                Id
+                  id_name 'a'
+                OPERATOR '='
+                NumExpr
+                  SimpleNumExpr
+                    Id
+                      id_name 'z'
+                DELIMITER ';'
+  End
+    KEYWORD 'return'
+    Id
+      id_name 'b'
+    DELIMITER ';'
+    DELIMITER '}'
+
+     Семантический анализ (ошибки)
+[Семантическая ошибка] Строка 2, Позиция 15: повторное объявление переменной 'a' (первое объявление: строка 2, позиция 9)
+[Семантическая ошибка] Строка 5, Позиция 5: несовместимые типы в присваивании: переменная 's' имеет тип char, а выражение справа - тип int (неявные преобразования типов не допускаются)
+[Семантическая ошибка] Строка 6, Позиция 5: несовместимые типы в присваивании: переменная 'a' имеет тип int, а выражение справа - тип char (неявные преобразования типов не допускаются)
+[Семантическая ошибка] Строка 7, Позиция 9: переменная 's' имеет тип char и не может использоваться в числовом выражении (неявные преобразования типов не допускаются)
+[Семантическая ошибка] Строка 8, Позиция 5: переменная 'q' не объявлена
+[Семантическая ошибка] Строка 9, Позиция 9: переменная 'z' не объявлена
+Семантических ошибок: 6
+
+     Постфиксная запись
+main int FUNC_BEGIN
+a b a int DECL
+s char DECL
+a 5 =
+s a =
+a "xyz" =
+b s 1 + =
+q 3 =
+a z =
+b RETURN
+FUNC_END

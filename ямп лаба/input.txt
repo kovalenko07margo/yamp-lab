@@ -1,0 +1,11 @@
+int main() {
+    int a, b, a;
+    char s;
+    a = 5;
+    s = a;
+    a = "xyz";
+    b = s + 1;
+    q = 3;
+    a = z;
+    return b;
+}
